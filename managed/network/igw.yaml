@@ -1,0 +1,11 @@
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: InternetGateway
+metadata:
+  name: dev-igw
+spec:
+  forProvider:
+    region: us-east-2
+    tags:
+      Name: dev-igw
+    vpcIdRef:
+      name: dev-main

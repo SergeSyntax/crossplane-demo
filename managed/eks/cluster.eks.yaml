@@ -1,0 +1,21 @@
+apiVersion: eks.aws.m.upbound.io/v1beta1
+kind: Cluster
+metadata:
+  name: dev-demo
+  annotations:
+    uptest.upbound.io/timeout: '2400'
+spec:
+  forProvider:
+    region: us-east-2
+    roleArnRef:
+      name: dev-demo-eks-cluster
+    version: '1.32'
+    vpcConfig:
+      endpointPrivateAccess: false
+      endpointPublicAccess: true
+      subnetIdRefs:
+        - name: dev-private-us-east-2a
+        - name: dev-private-us-east-2b
+    accessConfig:
+      authenticationMode: API_AND_CONFIG_MAP
+      bootstrapClusterCreatorAdminPermissions: true

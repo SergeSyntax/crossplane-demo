@@ -1,0 +1,26 @@
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: VPCEndpoint
+metadata:
+  name: dev-s3-gateway
+spec:
+  forProvider:
+    region: us-east-2
+    vpcIdRef:
+      name: dev-main
+    serviceName: com.amazonaws.us-east-2.s3
+    vpcEndpointType: Gateway
+    tags:
+      Name: dev-s3-gateway
+      Environment: dev
+---
+apiVersion: ec2.aws.m.upbound.io/v1beta1
+kind: VPCEndpointRouteTableAssociation
+metadata:
+  name: dev-s3-gateway-private
+spec:
+  forProvider:
+    region: us-east-2
+    routeTableIdRef:
+      name: dev-private
+    vpcEndpointIdRef:
+      name: dev-s3-gateway
